@@ -13,7 +13,10 @@
 """  # noqa: E501
 
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import PlainTextResponse
+from starlette.exceptions import HTTPException
 
 from vsc_api.apis.semantics_api import router as SemanticsApiRouter
 
@@ -24,3 +27,16 @@ app = FastAPI(
 )
 
 app.include_router(SemanticsApiRouter)
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    return PlainTextResponse(str(exc.detail), status_code=exc.status_code)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    message = 'Validation Errors:'
+    for error in exc.errors():
+        message += f'\nField: {error["loc"]}, Error: {error["msg"]}'
+    return PlainTextResponse(message, status_code=400)
