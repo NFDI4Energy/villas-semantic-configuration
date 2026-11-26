@@ -15,3 +15,10 @@ It does also perform a schema validation against the combined openapi.yaml file 
 This is the actual fastapi implementation. It has been generated from the OPENAPI specification using the openapi code generator and the fastapi template.
 It contains a Dockerfile to build a docker image of the API.
 
+
+
+# Notes
+
+> At the moment the code generation for the pydantic models of the OpenAPI spec are broken for the `#paths/<index>/in` and `#paths/<index>/out` fields.
+> Resulting in a 400 error on the /semantify-json endpoint, because the valid JSON input can not be deserialized.
+> As a workaround for now the /semantify-file endpoint works as expected
