@@ -1,16 +1,15 @@
-import importlib.resources
 import json
 import re
 
 from jsonpath import patch
 from rdflib import Graph
 
+from vsc.context import json_ld_context
 from vsc.parser import parse
 
 
 def _inject_context(data: dict):
-    context = json.loads(importlib.resources.read_binary(__package__, 'context.json'))
-    data.update(context)
+    data.update(json_ld_context)
 
 
 def semantify(data: dict) -> Graph:
@@ -19,7 +18,6 @@ def semantify(data: dict) -> Graph:
     g = Graph()
     g.parse(data=data_string, format='json-ld')
     return g
-
 
 
 def _expand_signal_string(signal_value: str | list):
@@ -49,11 +47,21 @@ def _expand_signal_string(signal_value: str | list):
     raise ValueError('signal value is neither list nor string')
 
 
+def _extend_path_io_list(node_names: str | list[str], direction: str) -> list[str]:
+    if isinstance(node_names, str):
+        node_names = [node_names]
+    return [
+        f'{node_name}/{direction}'
+        for node_name in node_names
+    ]
+
+
 def perform_document_manipulations(data: dict):
     """
     Apply structural rule based changes on the JSON document to improve output quality of the semantics
     :param dict data: Input data structure according to VILLAS config schema
     """
+    data['@type'] = 'oeo:OEO_00420001'
 
     for node_name, node in data['nodes'].items():
         node['@type'] = 'oeo:OEO_00420006'
@@ -83,6 +91,12 @@ def perform_document_manipulations(data: dict):
                     "signals": _expand_signal_string(node['out']['signals'])
                 }
                 del node['out']['signals']
+
+    for path in data['paths']:
+        path['in'] = _extend_path_io_list(path['in'], direction='input')
+        if 'out' in path:
+            path['out'] = _extend_path_io_list(path['out'], direction='output')
+        path['@type'] = 'oeo:OEO_0042XXXX-simulation_connection'
 
 
 def get_semantic_representation(

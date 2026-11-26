@@ -6,6 +6,7 @@ import jsonschema
 from openapi_core import OpenAPI
 from openapi_core.datatypes import RequestParameters
 from openapi_core.protocols import Request
+from openapi_core.validation.request.exceptions import InvalidRequestBody
 
 
 class DummyRequest:  # implements the Request Protocol
@@ -33,7 +34,7 @@ def parse(body: bytes | str | dict, skip_validation=False) -> dict:
 
         try:
             spec.validate_request(DummyRequest(body))
-        except TypeError as e:
+        except (TypeError, InvalidRequestBody) as e:
             raise e
 
     return json.loads(body)

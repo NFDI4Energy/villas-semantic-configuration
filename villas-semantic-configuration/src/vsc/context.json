@@ -2,46 +2,63 @@
   "@context": {
     "oeo": "http://openenergyplatform.org/ontology/oeo/",
     "vil": "http://villas.fein-aachen.org/ontology/",
+    "datatype": "http://qudt.org/vocab/datatype/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "@base": "http://example.org/components/",
     "nodes": {
       "@id": "oeo:OEO_0042XXXX-simulators",
       "@container": "@id",
       "@context": {
-        "@base": "http://example.org/components/",
+
+        "id": "@id",
         "in": {
-          "@id": "oeo:OEO_0042XXXX-has_connection_port",
-          "id": {
-            "@type": "@id"
-          },
+          "@id": "oeo:OEO_0042XXXX-has_connection_port"
+        },
+        "out": {
+          "@id": "oeo:OEO_0042XXXX-has_connection_port"
+        },
+        "type": {
+          "@id": "vil:node_type",
+          "@type": "xsd:string"
+        },
+        "schema": {
+          "@id": "oeo:OEO_0042XXXX-has_message_schema",
           "@context": {
-            "schema": {
-              "@id": "oeo:OEO_0042XXXX-has_message_schema",
+            "signals": {
+              "@container": "@list",
+              "@id": "oeo:OEO_0042XXXX-has_message_attribute",
               "@context": {
-                "signals": {
-                  "@container": "@list",
-                  "@id": "oeo:OEO_0042XXXX-has_message_attribute",
-                  "@context": {
-                    "type": {
-                      "@id": "vil:field_type",
-                      "@type": "xsd:string"
-                    },
-                    "name": {
-                      "@id": "rdfs:label",
-                      "@type": "xsd:string"
-                    }
-                  }
+                "type": {
+                  "@id": "vil:field_type",
+                  "@type": "xsd:string"
+                },
+                "name": {
+                  "@id": "rdfs:label",
+                  "@type": "xsd:string"
                 }
               }
             }
           }
-        },
-        "out": {
-
         }
       }
     },
     "paths": {
       "@container": "@set",
-      "@id": "oeo:OEO_0042XXXX-has_simulation_connection"
+      "@id": "oeo:OEO_0042XXXX-has_simulation_connection",
+      "@context": {
+        "in": {
+          "@container": "@list",
+          "@id": "oeo:OEO_0042XXXX-has_connection_port",
+          "@type": "@id"
+        },
+        "out": {
+          "@container": "@list",
+          "@id": "oeo:OEO_0042XXXX-has_connection_port",
+          "@type": "@id"
+        }
+      }
     }
   }
 }

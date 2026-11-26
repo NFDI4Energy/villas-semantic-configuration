@@ -29,9 +29,11 @@ paths:
         - semantics
       summary: Convert JSON configuration file to semantic counterpart in RDF
       description: |-
-        This endpoint takes an octet-stream and attempts to parse JSON from it and then attempts the conversion to RDF.
-        The result is an octet-stream that includes the RDF version.
-        Serialization format can be decided via query parameters.
+        This endpoint takes an octet-stream or json string and attempts to parse it.
+        Then the conversion to RDF is performed.
+        The result can be one of the available RDF serializations.
+        The serialization format can be decided via the output-mime-type query parameter.
+        (getting the accept header in the generated code is a hassle so the query parameter was used as workaround).
       operationId: semantify_file
       parameters:
         - $ref: '#/components/parameters/output-mime-type'
@@ -43,6 +45,9 @@ paths:
             schema:
               type: string
               format: binary
+          application/json:
+            schema:
+              type: string
       responses:
         '200':
           description: successful operation
@@ -51,6 +56,18 @@ paths:
               schema:
                 type: string
                 format: binary
+            text/turtle:
+              schema:
+                type: string
+            application/ld+json:
+              schema:
+                type: string
+            application/rdf+xml:
+              schema:
+                type: string
+            application/n-triples:
+              schema:
+                type: string
         '400':
           description: invalid JSON configuration input file
           content:
@@ -61,12 +78,14 @@ paths:
     post:
       tags:
         - semantics
-      summary: Insert a new data source meta record
+      summary: Convert VILLAS configuration JSON into an RDF counterpart
       description: |-
-        This endpoint takes the VILLAS configuration as a JSON string.
-        It performs schema validation against the official VILLAS node configuration schema.
-        Different RDF serializations can be picked using the Accept Header.
+        This endpoint takes the VILLAS configuration as a JSON string and converts it to an RDF reprsentation.
+        In contrast to the /semantify-file endpoint it performs pydantic based schema validation against the official VILLAS node configuration schema.
+        Otherwise the endpoints behaves the same as /semantify-file.
       operationId: semantify_json
+      parameters:
+        - $ref: '#/components/parameters/output-mime-type'
       requestBody:
         description: JSON string that conforms to VILLAS node configuration
         required: true
@@ -79,6 +98,15 @@ paths:
           description: successful operation
           content:
             text/turtle:
+              schema:
+                type: string
+            application/ld+json:
+              schema:
+                type: string
+            application/rdf+xml:
+              schema:
+                type: string
+            application/n-triples:
               schema:
                 type: string
         '400':
@@ -4289,7 +4317,6 @@ components:
                 If `use_fallback = true`, the node will fallback to listening mode if it is not able to connect to the remote host.
             periodic_signaling:
               type: integer
-              default: 0
               description: |
                 If a sample is sent inline, no Completion Queue Entry (CQE) is generated.
                 However, once a while, a CQE must be generated to prevent the Send Queue from overflowing.
