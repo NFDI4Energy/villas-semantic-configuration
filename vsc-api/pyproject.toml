@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "This is a minimalistic API to convert JSON based VILLAS node configuration files to it RDF counterpart. It uses the OpenAPI 3.1 specification."
 readme = "README.md"
 keywords = ["OpenAPI VILLAS Semantic Conf API - OpenAPI 3.1"]
-python-requires = ">= 3.11.*"
+requires-python = ">=3.11"
 classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
@@ -16,7 +16,13 @@ classifiers = [
 ]
 dependencies = [
     "fastapi[all]>=0.162.5,<0.163.0",
-    "pydantic>=2.14.3,<2.15.0"
+    "pydantic>=2.14.3,<2.15.0",
+    "villas-semantic-configuration~=0.1.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0,<9.3.0"
 ]
 
 [tool.setuptools]
