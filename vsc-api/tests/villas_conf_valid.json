@@ -1,0 +1,84 @@
+{
+  "http": {
+    "enabled": true,
+    "port": 8080
+  },
+  "nodes": {
+    "siggen": {
+      "limit": 1,
+      "rate": 1,
+      "signal": [
+        "sine",
+        "pulse",
+        "square"
+      ],
+      "type": "signal",
+      "values": 3
+    },
+    "webrtc_siggen": {
+      "format": "json",
+      "ice": {
+        "servers": []
+      },
+      "in": {
+        "signals": [
+          {
+            "name": "signal",
+            "type": "float",
+            "unit": "unit"
+          },
+          {
+            "name": "signal",
+            "type": "float",
+            "unit": "unit"
+          },
+          {
+            "name": "signal",
+            "type": "float",
+            "unit": "unit"
+          }
+        ]
+      },
+      "max_retransmits": 0,
+      "ordered": false,
+      "out": {
+        "signals": [
+          {
+            "name": "signal",
+            "type": "float",
+            "unit": "unit"
+          },
+          {
+            "name": "signal",
+            "type": "float",
+            "unit": "unit"
+          },
+          {
+            "name": "signal",
+            "type": "float",
+            "unit": "unit"
+          }
+        ]
+      },
+      "server": "https://villas.k8s.eonerc.rwth-aachen.de/ws/signaling",
+      "session": "villas-test",
+      "type": "webrtc",
+      "wait_seconds": 10
+    }
+  },
+  "paths": [
+    {
+      "hooks": [
+        "print"
+      ],
+      "in": "siggen",
+      "out": "webrtc_siggen"
+    },
+    {
+      "hooks": [
+        "print"
+      ],
+      "in": "webrtc_siggen"
+    }
+  ]
+}

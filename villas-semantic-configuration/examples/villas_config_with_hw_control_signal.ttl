@@ -1,216 +1,306 @@
-PREFIX ns1: <rdfs:>
 PREFIX oeo: <http://openenergyplatform.org/ontology/oeo/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX vil: <http://villas.fein-aachen.org/ontology/>
 
 <http://example.org/components/building-fmu>
     a oeo:OEO_00420006 ;
     oeo:OEO_0042XXXX-has_connection_port
-        [
-            a oeo:OEO_0042XXXX-simulation_connection_input_port ;
-            oeo:OEO_0042XXXX-has_message_schema
-                [
-                    a oeo:OEO_0042XXXX-message_schema ;
-                    oeo:OEO_0042XXXX-has_message_attribute (
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_0"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_1"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_2"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_3"^^<xsd:string> ;
-                        ]
-                    ) ;
-                ] ;
-        ] ;
+        <http://example.org/components/building-fmu/input> ,
+        <http://example.org/components/building-fmu/output> ;
+    vil:node_type "socket"^^<xsd:string> ;
+.
+
+<http://example.org/components/building-fmu/output>
+    a oeo:OEO_0042XXXX-simulation_connection_output_port ;
 .
 
 <http://example.org/components/fixed-p>
     a oeo:OEO_00420006 ;
+    vil:node_type "signal"^^<xsd:string> ;
 .
 
 <http://example.org/components/fixed-q>
     a oeo:OEO_00420006 ;
+    vil:node_type "signal"^^<xsd:string> ;
 .
 
 <http://example.org/components/hardware-receiver>
     a oeo:OEO_00420006 ;
     oeo:OEO_0042XXXX-has_connection_port
-        [
-            a oeo:OEO_0042XXXX-simulation_connection_input_port ;
-        ] ;
+        <http://example.org/components/hardware-receiver/input> ,
+        <http://example.org/components/hardware-receiver/output> ;
+    vil:node_type "socket"^^<xsd:string> ;
+.
+
+<http://example.org/components/hardware-receiver/input>
+    a oeo:OEO_0042XXXX-simulation_connection_input_port ;
 .
 
 <http://example.org/components/hardware-sender>
     a oeo:OEO_00420006 ;
     oeo:OEO_0042XXXX-has_connection_port
-        [
-            a oeo:OEO_0042XXXX-simulation_connection_input_port ;
-            oeo:OEO_0042XXXX-has_message_schema
-                [
-                    a oeo:OEO_0042XXXX-message_schema ;
-                    oeo:OEO_0042XXXX-has_message_attribute (
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_0"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_1"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_2"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_3"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_4"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_5"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_6"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_7"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_8"^^<xsd:string> ;
-                        ]
-                    ) ;
-                ] ;
-        ] ;
+        <http://example.org/components/hardware-sender/input> ,
+        <http://example.org/components/hardware-sender/output> ;
+    vil:node_type "socket"^^<xsd:string> ;
+.
+
+<http://example.org/components/hardware-sender/output>
+    a oeo:OEO_0042XXXX-simulation_connection_output_port ;
 .
 
 <http://example.org/components/hardware-setpoints>
     a oeo:OEO_00420006 ;
     oeo:OEO_0042XXXX-has_connection_port
-        [
-            a oeo:OEO_0042XXXX-simulation_connection_input_port ;
-            oeo:OEO_0042XXXX-has_message_schema
-                [
-                    a oeo:OEO_0042XXXX-message_schema ;
-                    oeo:OEO_0042XXXX-has_message_attribute (
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_0"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_1"^^<xsd:string> ;
-                        ]
-                    ) ;
-                ] ;
-        ] ;
+        <http://example.org/components/hardware-setpoints/input> ,
+        <http://example.org/components/hardware-setpoints/output> ;
+    vil:node_type "socket"^^<xsd:string> ;
+.
+
+<http://example.org/components/hardware-setpoints/output>
+    a oeo:OEO_0042XXXX-simulation_connection_output_port ;
 .
 
 <http://example.org/components/pv-database>
     a oeo:OEO_00420006 ;
     oeo:OEO_0042XXXX-has_connection_port
+        <http://example.org/components/pv-database/input> ,
+        <http://example.org/components/pv-database/output> ;
+    vil:node_type "socket"^^<xsd:string> ;
+.
+
+<http://example.org/components/pv-database/input>
+    a oeo:OEO_0042XXXX-simulation_connection_input_port ;
+    oeo:OEO_0042XXXX-has_message_schema
         [
-            a oeo:OEO_0042XXXX-simulation_connection_input_port ;
-            oeo:OEO_0042XXXX-has_message_schema
+            a oeo:OEO_0042XXXX-message_schema ;
+            oeo:OEO_0042XXXX-has_message_attribute (
+                
                 [
-                    a oeo:OEO_0042XXXX-message_schema ;
-                    oeo:OEO_0042XXXX-has_message_attribute (
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_0"^^<xsd:string> ;
-                        ]
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_1"^^<xsd:string> ;
-                        ]
-                    ) ;
-                ] ;
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_0"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_1"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+            ) ;
         ] ;
+.
+
+<http://example.org/components/pv-database/output>
+    a oeo:OEO_0042XXXX-simulation_connection_output_port ;
 .
 
 <http://example.org/components/rtds-1>
     a oeo:OEO_00420006 ;
     oeo:OEO_0042XXXX-has_connection_port
-        [
-            a oeo:OEO_0042XXXX-simulation_connection_input_port ;
-        ] ;
+        <http://example.org/components/rtds-1/input> ,
+        <http://example.org/components/rtds-1/output> ;
+    vil:node_type "socket"^^<xsd:string> ;
+.
+
+<http://example.org/components/rtds-1/input>
+    a oeo:OEO_0042XXXX-simulation_connection_input_port ;
 .
 
 <http://example.org/components/switch-signal>
     a oeo:OEO_00420006 ;
     oeo:OEO_0042XXXX-has_connection_port
+        <http://example.org/components/switch-signal/input> ,
+        <http://example.org/components/switch-signal/output> ;
+    vil:node_type "socket"^^<xsd:string> ;
+.
+
+<http://example.org/components/switch-signal/output>
+    a oeo:OEO_0042XXXX-simulation_connection_output_port ;
+.
+
+<http://example.org/components/building-fmu/input>
+    a oeo:OEO_0042XXXX-simulation_connection_input_port ;
+    oeo:OEO_0042XXXX-has_message_schema
         [
-            a oeo:OEO_0042XXXX-simulation_connection_input_port ;
-            oeo:OEO_0042XXXX-has_message_schema
+            a oeo:OEO_0042XXXX-message_schema ;
+            oeo:OEO_0042XXXX-has_message_attribute (
+                
                 [
-                    a oeo:OEO_0042XXXX-message_schema ;
-                    oeo:OEO_0042XXXX-has_message_attribute (
-                        
-                        [
-                            a oeo:OEO_0042XXXX-message_attribute ;
-                            vil:field_type "float"^^<xsd:string> ;
-                            ns1:label "float_0"^^<xsd:string> ;
-                        ]
-                    ) ;
-                ] ;
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_0"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_1"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_2"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_3"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+            ) ;
+        ] ;
+.
+
+<http://example.org/components/hardware-receiver/output>
+    a oeo:OEO_0042XXXX-simulation_connection_output_port ;
+    oeo:OEO_0042XXXX-has_message_schema
+        [
+            a oeo:OEO_0042XXXX-message_schema ;
+            oeo:OEO_0042XXXX-has_message_attribute (
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_0"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_1"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+            ) ;
+        ] ;
+.
+
+<http://example.org/components/hardware-sender/input>
+    a oeo:OEO_0042XXXX-simulation_connection_input_port ;
+    oeo:OEO_0042XXXX-has_message_schema
+        [
+            a oeo:OEO_0042XXXX-message_schema ;
+            oeo:OEO_0042XXXX-has_message_attribute (
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_0"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_1"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_2"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_3"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_4"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_5"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_6"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_7"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_8"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+            ) ;
+        ] ;
+.
+
+<http://example.org/components/hardware-setpoints/input>
+    a oeo:OEO_0042XXXX-simulation_connection_input_port ;
+    oeo:OEO_0042XXXX-has_message_schema
+        [
+            a oeo:OEO_0042XXXX-message_schema ;
+            oeo:OEO_0042XXXX-has_message_attribute (
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_0"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_1"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+            ) ;
+        ] ;
+.
+
+<http://example.org/components/rtds-1/output>
+    a oeo:OEO_0042XXXX-simulation_connection_output_port ;
+.
+
+<http://example.org/components/switch-signal/input>
+    a oeo:OEO_0042XXXX-simulation_connection_input_port ;
+    oeo:OEO_0042XXXX-has_message_schema
+        [
+            a oeo:OEO_0042XXXX-message_schema ;
+            oeo:OEO_0042XXXX-has_message_attribute (
+                
+                [
+                    a oeo:OEO_0042XXXX-message_attribute ;
+                    rdfs:label "float_0"^^<xsd:string> ;
+                    vil:field_type "float"^^<xsd:string> ;
+                ]
+            ) ;
         ] ;
 .
 
 []    oeo:OEO_0042XXXX-has_simulation_connection 
         [
-
+            a oeo:OEO_0042XXXX-simulation_connection ;
+            oeo:OEO_0042XXXX-has_connection_port  (
+                <http://example.org/components/hardware-receiver/output>
+            ) , (
+                <http://example.org/components/hardware-setpoints/input>
+                <http://example.org/components/fixed-p/input>
+                <http://example.org/components/fixed-q/input>
+                <http://example.org/components/switch-signal/input>
+            ) ;
         ] ,
         [
-
+            a oeo:OEO_0042XXXX-simulation_connection ;
+            oeo:OEO_0042XXXX-has_connection_port  (
+                <http://example.org/components/rtds-1/output>
+            ) , (
+                <http://example.org/components/hardware-sender/input>
+                <http://example.org/components/building-fmu/input>
+            ) ;
         ] ;
     oeo:OEO_0042XXXX-simulators
         <http://example.org/components/building-fmu> ,

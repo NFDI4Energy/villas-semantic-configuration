@@ -1,0 +1,15 @@
+POST http://localhost:8080/semantify-file?target-mime-type=application/ld+json
+Content-Type: application/octet-stream
+
+< ./villas_conf_invalid.json
+
+
+POST http://localhost:8080/semantify-file?target-mime-type=application/ld+json
+Content-Type: application/octet-stream
+
+< ./villas_conf_valid.json
+
+POST http://localhost:8080/semantify-json?target-mime-type=application/ld+json
+Content-Type: application/json
+
+< ./villas_conf_valid.json
