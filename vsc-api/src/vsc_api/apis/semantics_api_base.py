@@ -19,15 +19,16 @@ class BaseSemanticsApi:
         body: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="The binary string containing the JSON file")],
         output_mime_type: Optional[str],
     ) -> bytes:
-        """This endpoint takes an octet-stream and attempts to parse JSON from it and then attempts the conversion to RDF. The result is an octet-stream that includes the RDF version. Serialization format can be decided via query parameters."""
+        """This endpoint takes an octet-stream or json string and attempts to parse it. Then the conversion to RDF is performed. The result can be one of the available RDF serializations. The serialization format can be decided via the output-mime-type query parameter. (getting the accept header in the generated code is a hassle so the query parameter was used as workaround)."""
         ...
 
 
     async def semantify_json(
         self,
         villas_config: Annotated[VillasConfig, Field(description="JSON string that conforms to VILLAS node configuration")],
+        output_mime_type: Optional[str],
     ) -> str:
-        """This endpoint takes the VILLAS configuration as a JSON string. It performs schema validation against the official VILLAS node configuration schema. Different RDF serializations can be picked using the Accept Header."""
+        """This endpoint takes the VILLAS configuration as a JSON string and converts it to an RDF reprsentation. In contrast to the /semantify-file endpoint it performs pydantic based schema validation against the official VILLAS node configuration schema. Otherwise the endpoints behaves the same as /semantify-file."""
         ...
 
 
