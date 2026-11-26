@@ -113,7 +113,8 @@ def get_semantic_representation(
     supported_format_map = {
         'application/ld+json': 'json-ld',
         'application/rdf+xml': 'rdf',
-        'text/turtle': 'longturtle'
+        'text/turtle': 'longturtle',
+        'application/n-triples': 'nt'
     }
 
     if target_mime_type not in supported_format_map:
